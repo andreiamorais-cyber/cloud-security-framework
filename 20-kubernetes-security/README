@@ -1,0 +1,60 @@
+# 20 Segurança de Kubernetes
+
+## Objetivo
+
+Proteger clusters Kubernetes (autogerenciados e gerenciados) e as cargas que executam neles: compreender a arquitetura e o modelo de ameaças, controlar identidades e permissões com RBAC e contas de serviço, endurecer o plano de controle, o etcd, o kubelet e os nós, impor padrões de segurança de pods e políticas de admissão, segmentar a rede com políticas e malha de serviços, proteger segredos, dados e a cadeia de suprimentos, e operar com monitoramento, detecção, resposta, avaliações contínuas e indicadores.
+
+## Trilha de estudo recomendada
+
+```mermaid
+flowchart LR
+    A["1. Fundamentos e ameaças"] --> B["2. Identidade e RBAC"]
+    B --> C["3. Plano de controle, etcd e nós"]
+    C --> D["4. Pod Security e admissão"]
+    D --> E["5. Rede e malha de serviços"]
+    E --> F["6. Segredos, dados e cadeia"]
+    F --> G["7. Monitoramento, resposta e avaliação"]
+    G --> H["8. Casos e erros comuns"]
+```
+
+## Conteúdo da pasta
+
+| Ordem | Arquivo | Objetivo |
+|---|---|---|
+| 1 | [fundamentos-de-seguranca-de-kubernetes.md](fundamentos-de-seguranca-de-kubernetes.md) | Arquitetura, modelo 4C, responsabilidade compartilhada, ameaças e padrões de referência |
+| 2 | [autenticacao-autorizacao-e-rbac.md](autenticacao-autorizacao-e-rbac.md) | Autenticação, RBAC de privilégio mínimo, contas de serviço e integração com identidade de nuvem |
+| 3 | [plano-de-controle-etcd-kubelet-e-nos.md](plano-de-controle-etcd-kubelet-e-nos.md) | Servidor de API, auditoria, etcd, criptografia de segredos, kubelet, nós e versões |
+| 4 | [pod-security-admissao-e-seguranca-das-cargas.md](pod-security-admissao-e-seguranca-das-cargas.md) | Pod Security Standards, securityContext, ValidatingAdmissionPolicy, Kyverno e Gatekeeper |
+| 5 | [rede-segmentacao-e-malha-de-servicos.md](rede-segmentacao-e-malha-de-servicos.md) | NetworkPolicy, negação por padrão, ingresso, saída, mTLS e malha de serviços |
+| 6 | [segredos-dados-e-cadeia-de-suprimentos-no-kubernetes.md](segredos-dados-e-cadeia-de-suprimentos-no-kubernetes.md) | Segredos externos, volumes, backups, verificação de imagens, Helm e GitOps |
+| 7 | [monitoramento-resposta-avaliacao-modelos-e-checklist.md](monitoramento-resposta-avaliacao-modelos-e-checklist.md) | Auditoria, detecções, contenção de pods, benchmarks, indicadores, modelos e checklist |
+| 8 | [casos-de-uso-e-erros-comuns-em-seguranca-de-kubernetes.md](casos-de-uso-e-erros-comuns-em-seguranca-de-kubernetes.md) | Casos fictícios, erros comuns, exercícios e perguntas de revisão |
+
+## Princípios da pasta
+
+- O servidor de API é a porta de entrada de tudo: quem o controla controla o cluster
+- Privilégio mínimo em tudo: usuários, contas de serviço, pods, nós e rede
+- Negação por padrão: nenhuma comunicação, permissão ou privilégio sem justificativa
+- Padrões de segurança impostos por política (admissão), e não por recomendação
+- Em clusters gerenciados, o provedor protege o plano de controle; o cliente protege identidade, cargas, rede, dados e configuração
+- Auditar e detectar: sem registros do plano de controle e sem detecção em execução, o cluster é uma caixa-preta
+
+## Relação com outras pastas
+
+- 06 e 07: identidade, federação e Zero Trust
+- 08: rede e perímetro
+- 10: criptografia, chaves e segredos
+- 13: monitoramento e detecção
+- 15: vulnerabilidades e versões
+- 17: postura (KSPM)
+- 18 e 19: cargas de trabalho e contêineres
+- 21: DevSecOps e GitOps
+- 22 e 23: resposta a incidentes e forense
+
+## Referências
+
+- Kubernetes: Security Checklist e documentação de segurança
+- CIS Kubernetes Benchmark (e variantes para EKS, AKS e GKE)
+- NSA e CISA: Kubernetes Hardening Guidance
+- NIST SP 800-190; NIST SP 800-204 (série)
+- MITRE ATT&CK for Containers; Threat Matrix for Kubernetes (Microsoft)
